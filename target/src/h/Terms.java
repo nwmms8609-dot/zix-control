@@ -1,8 +1,7 @@
 package h;
 import android.app.*; import android.content.*;
 class Terms {
- static final String TEXT="הסכם משתמש - Zix Target\n\n1. השימוש מותר רק במכשיר שלך, או במכשיר שבעליו נתן הסכמה מפורשת.\n2. אסור להשתמש באפליקציה למעקב בסתר, לגניבת מידע או להונאה.\n3. מסך המכשיר הנשלט משודר לשולט. אל תמסור את הקוד לאדם שאינך סומך עליו.\n4. החיבור אינו מוצפן. השתמש רק ברשת פרטית.\n5. השולט יכול לשמור צילום של המסך המשותף בגלריה שלו.
-6. האפליקציה ניתנת כמות שהיא, ללא אחריות.\n\nCreated by Zix";
+ static final String TEXT="הסכם משתמש - Zix Target\n\n1. השימוש מותר רק במכשיר שלך, או במכשיר שבעליו נתן הסכמה מפורשת.\n2. אסור להשתמש באפליקציה למעקב בסתר, לגניבת מידע או להונאה.\n3. מסך המכשיר הנשלט משודר לשולט. אל תמסור את הקוד לאדם שאינך סומך עליו.\n4. החיבור אינו מוצפן. השתמש רק ברשת פרטית.\n5. השולט יכול לשמור צילום של המסך המשותף בגלריה שלו.\n6. האפליקציה ניתנת כמות שהיא, ללא אחריות.\n\nCreated by Zix";
  static void show(final Activity a,final boolean must){
   final SharedPreferences p=a.getSharedPreferences("zix",0);
   if(must&&p.getBoolean("ok",false))return;

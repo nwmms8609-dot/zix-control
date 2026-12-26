@@ -27,12 +27,11 @@ jobs:
           if [ -z "$KEYSTORE_B64" ]; then echo "::error::KEYSTORE_B64 missing"; exit 1; fi
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
       - name: Build both APKs
-        env:
-          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-34/android.jar
         run: |
           BT="$ANDROID_HOME/build-tools/34.0.0"
           export AAPT2="$BT/aapt2" D8="$BT/d8" ZIPALIGN="$BT/zipalign" APKSIGNER="$BT/apksigner"
           export KEYSTORE="$RUNNER_TEMP/k.jks"
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
           sh tools/build.sh control zix-control.apk
           sh tools/build.sh target zix-target.apk
       - uses: actions/upload-artifact@v4
