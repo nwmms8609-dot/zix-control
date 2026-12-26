@@ -1,0 +1,49 @@
+name: Build Zix Control APKs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android platform
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+      - name: Restore signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::KEYSTORE_B64 missing"; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
+      - name: Build both APKs
+        env:
+          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-34/android.jar
+        run: |
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          export AAPT2="$BT/aapt2" D8="$BT/d8" ZIPALIGN="$BT/zipalign" APKSIGNER="$BT/apksigner"
+          export KEYSTORE="$RUNNER_TEMP/k.jks"
+          sh tools/build.sh control zix-control.apk
+          sh tools/build.sh target zix-target.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zix-control-apks
+          path: |
+            zix-control.apk
+            zix-target.apk
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v5.0 > /dev/null 2>&1 || gh release create v5.0 --title "Zix Control 5.0" --notes "השולט והנשלט 5.0 — עיצוב חדש, אייקונים חדשים, קישור הדדי להורדה, איכות תמונה, שמירת צילום מסך וכפתורים נוספים."
+          gh release upload v5.0 zix-control.apk zix-target.apk --clobber
