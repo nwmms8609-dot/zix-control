@@ -3,7 +3,7 @@ import android.app.*; import android.content.*; import android.graphics.*; impor
 import java.io.*; import java.net.*; import java.nio.ByteBuffer;
 public class Share extends Service {
  static String code; static boolean running; static volatile int quality = 55;
- MediaProjection mp; VirtualDisplay vd; ImageReader ir; ServerSocket ss; volatile Socket client; volatile byte[] frame; volatile int seq; int fails; volatile int pending; Bitmap bm;
+ MediaProjection mp; VirtualDisplay vd; ImageReader ir; ServerSocket ss; static volatile Socket client; volatile byte[] frame; volatile int seq; int fails; volatile int pending; Bitmap bm;
  public IBinder onBind(Intent i){return null;}
  public int onStartCommand(Intent i,int f,int id){
   if(i==null||"stop".equals(i.getAction())){stopSelf();return START_NOT_STICKY;}
